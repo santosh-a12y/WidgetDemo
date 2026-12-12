@@ -11,12 +11,14 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		14B392EAD0991897553166DB /* libPods-WidgetDemo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 952DE6AF3BE2328337C09A69 /* libPods-WidgetDemo.a */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		80355B06AAAA473DAB9B8090 /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D5B64DC04BDB42D08689234F /* Roboto-Regular.ttf */; };
 		809E91872FA6EF2F00185361 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 809E91862FA6EF2F00185361 /* WidgetKit.framework */; };
 		809E91892FA6EF2F00185361 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 809E91882FA6EF2F00185361 /* SwiftUI.framework */; };
 		809E919A2FA6EF3100185361 /* WidgetDemoWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 809E91852FA6EF2F00185361 /* WidgetDemoWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		A1B2C3D4E5F6A1B2C3D4E5F8 /* SharedStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6A1B2C3D4E5F6 /* SharedStorage.swift */; };
 		A1B2C3D4E5F6A1B2C3D4E5F9 /* SharedStorage.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6A1B2C3D4E5F7 /* SharedStorage.m */; };
+		E36A6F9A92684E29958D0EB4 /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D5B64DC04BDB42D08689234F /* Roboto-Regular.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,6 +62,7 @@
 		A1B2C3D4E5F6A1B2C3D4E5F6 /* SharedStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SharedStorage.swift; path = WidgetDemo/SharedStorage.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F6A1B2C3D4E5F7 /* SharedStorage.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SharedStorage.m; path = WidgetDemo/SharedStorage.m; sourceTree = "<group>"; };
 		BBD699ABB2B9F5936330B4EA /* Pods-WidgetDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WidgetDemo.release.xcconfig"; path = "Target Support Files/Pods-WidgetDemo/Pods-WidgetDemo.release.xcconfig"; sourceTree = "<group>"; };
+		D5B64DC04BDB42D08689234F /* Roboto-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Regular.ttf"; path = "../assets/fonts/Roboto-Regular.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -148,6 +151,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				B37A1F97FC694960A995E622 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -161,6 +165,15 @@
 				809E91852FA6EF2F00185361 /* WidgetDemoWidgetExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		B37A1F97FC694960A995E622 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D5B64DC04BDB42D08689234F /* Roboto-Regular.ttf */,
+			);
+			name = Resources;
+			path = "";
 			sourceTree = "<group>";
 		};
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
@@ -263,6 +276,7 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				03E1B46C1DE01ED3C8801E4A /* PrivacyInfo.xcprivacy in Resources */,
+				80355B06AAAA473DAB9B8090 /* Roboto-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -270,6 +284,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E36A6F9A92684E29958D0EB4 /* Roboto-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

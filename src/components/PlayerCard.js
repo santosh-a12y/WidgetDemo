@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { COLORS } from '../utils/constants';
-import { formatCurrency } from '../utils/formatters';
+import { formatCurrency, formatIndianCurrency } from '../utils/formatters';
 
 const PlayerCard = ({ player }) => {
   const isSold = player.soldStatus === true || player.soldStatus === "true";
@@ -21,23 +21,23 @@ const PlayerCard = ({ player }) => {
       <View style={styles.detailsGrid}>
         <View style={styles.detailItem}>
           <Text style={styles.label}>Role</Text>
-          <Text style={styles.value}>{player.role}</Text>
+          <Text style={styles.value}>{player.role || "-"}</Text>
         </View>
-        <View style={styles.detailItem}>
+        {/* <View style={styles.detailItem}>
           <Text style={styles.label}>Category</Text>
           <Text style={styles.value}>{player.category}</Text>
-        </View>
+        </View> */}
       </View>
 
       <View style={styles.priceContainer}>
         <View style={styles.priceItem}>
           <Text style={styles.label}>Base Price</Text>
-          <Text style={styles.basePrice}>{formatCurrency(player.basePrice)}</Text>
+          <Text style={styles.basePrice}>{formatIndianCurrency(player.basePrice)}</Text>
         </View>
         {isSold && (
           <View style={styles.priceItem}>
             <Text style={styles.label}>Sold Price</Text>
-            <Text style={styles.soldPrice}>{formatCurrency(player.soldPrice)}</Text>
+            <Text style={styles.soldPrice}>{formatIndianCurrency(player.soldPrice)}</Text>
           </View>
         )}
       </View>

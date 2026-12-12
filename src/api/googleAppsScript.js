@@ -84,7 +84,10 @@ function getSheetData(sheet) {
       const key = keyMap[header] || header;
       
       // Clean data types
-      if (key === "soldStatus") value = (value.toString().toLowerCase() === "true" || value === true);
+      if (key === "soldStatus") {
+        value = (value.toString().toLowerCase() === "sold" || value === "SOLD");
+        console.log("DEBUGGING SOLD STATUS", value);
+      }
       if (key === "id" || key === "basePrice" || key === "soldPrice") value = Number(value) || 0;
       
       obj[key] = value;

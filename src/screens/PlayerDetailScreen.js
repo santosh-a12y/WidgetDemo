@@ -8,9 +8,11 @@ import ErrorView from '../components/ErrorView';
 import SearchBar from '../components/SearchBar';
 import RefreshIndicator from '../components/RefreshIndicator';
 import { COLORS } from '../utils/constants';
+import { numberOfPlayerInEachTeam } from '../utils/sheetParser';
 
 const PlayerDetailScreen = ({ route }) => {
   const { sheetName } = route.params;
+  const isActionPlayers = sheetName === 'AuctionPlayers';
   const [searchQuery, setSearchQuery] = useState('');
 
   const { data, loading, error, lastUpdated, refetch } = usePolling(fetchParsedSheetData, sheetName);
@@ -27,7 +29,8 @@ const PlayerDetailScreen = ({ route }) => {
   const stats = useMemo(() => {
     if (!data) return { total: 0, sold: 0 };
     const sold = data.filter(p => p.soldStatus === true || p.soldStatus === "true").length;
-    return { total: data.length, sold };
+    // return { total: data.length, sold };
+    return { total: isActionPlayers ? data.length : Number(numberOfPlayerInEachTeam), sold };
   }, [data]);
 
   if (loading && !data.length) return <Loader message={`Fetching ${sheetName} Players...`} />;

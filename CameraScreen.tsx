@@ -100,13 +100,13 @@ export function CameraScreen() {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <View style={{ flex: 1 }}>
-        <Camera
+        {/* <Camera
           style={StyleSheet.absoluteFill}
           device={device}
           isActive={true}
           outputs={[frameOutput]}  // V5: outputs array, not frameProcessor prop
-        />
-        <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        /> */}
+        {/* <View style={StyleSheet.absoluteFill} pointerEvents="none">
           {detections.map((det, i) => (
             <BoundingBox
               key={i}
@@ -115,7 +115,7 @@ export function CameraScreen() {
               previewHeight={previewHeight}
             />
           ))}
-        </View>
+        </View> */}
       </View>
     </SafeAreaView>
   )

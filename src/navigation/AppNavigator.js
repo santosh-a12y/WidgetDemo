@@ -13,7 +13,7 @@ const AppNavigator = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="DemoScreen"
+        initialRouteName="Dashboard"
         screenOptions={{
           headerStyle: {
             backgroundColor: COLORS.primary,
@@ -25,11 +25,13 @@ const AppNavigator = () => {
           headerBackTitleVisible: false,
         }}
       >
-        {/* <Stack.Screen 
+        <Stack.Screen 
           name="Dashboard" 
           component={DashboardScreen} 
-          options={{ headerShown: false }}
-        /> */}
+          options={{ 
+            headerShown: false,
+          }}
+        />
         <Stack.Screen 
           name="DemoScreen" 
           component={Demo} 
@@ -38,7 +40,11 @@ const AppNavigator = () => {
         <Stack.Screen 
           name="PlayerDetail" 
           component={PlayerDetailScreen} 
-          options={({ route }) => ({ title: `${route.params.sheetName} Players` })}
+          options={({ route }) => ({ 
+            title: route.params.sheetName.includes('Players') ? 
+              route.params.sheetName 
+            : `${route.params.sheetName} Players` 
+          })}
         />
         <Stack.Screen 
           name="TeamsPlaceholder" 

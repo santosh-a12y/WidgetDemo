@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { parseRawSheetData } from '../utils/sheetParser';
+import { numberOfPlayerInEachTeam, parseRawSheetData } from '../utils/sheetParser';
 
 // ==============================================================================
 // CONFIGURATION
@@ -85,17 +85,23 @@ export const fetchFullDashboardData = async () => {
       
       // Safety check: Ensure rawRows is an array
       const parsedData = Array.isArray(rawRows) ? parseRawSheetData(rawRows) : [];
-      const soldCount = parsedData.filter(p => p.soldStatus === true).length;
+      console.log("DEBUGGING PARSED DATA", parsedData);
       
+      const soldCount = parsedData.filter(p => p.soldStatus === true).length;
+      const numofPlayers = Number(numberOfPlayerInEachTeam);
+      // const maxPlayers = name == "AuctionPlayers" ? numofPlayers * 8 : numofPlayers; 
+      const maxPlayers = name == "AuctionPlayers" ? parsedData.length : numofPlayers; 
       return {
-        tabName: name,
-        totalPlayers: parsedData.length,
+        tabName: name == "AuctionPlayers" ? "Auction Players" : name,
+        // totalPlayers: parsedData.length,
+        totalPlayers: maxPlayers,
         soldCount: soldCount,
-        unsoldCount: parsedData.length - soldCount,
+        // unsoldCount: parsedData.length - soldCount,
+        unsoldCount: maxPlayers - soldCount,
         lastUpdated: new Date().toISOString()
       };
     });
-    
+    console.log("DEBUGGING DASHBOARD", dashboardData);
     // Final check: Filter out any null/undefined results just in case
     return dashboardData.filter(Boolean);
   } catch (error) {

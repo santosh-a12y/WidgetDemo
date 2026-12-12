@@ -38,7 +38,8 @@ export const parseRawSheetData = (rawRows) => {
       // Clean data types based on key
       if (key === "soldStatus") {
         const strVal = value?.toString().toLowerCase();
-        value = (strVal === "true" || value === true);
+        value = (strVal === "sold" || value === "SOLD");
+        console.log("DEBUGGING SOLD STATUS 123", value);
       } else if (key === "id" || key === "basePrice" || key === "soldPrice") {
         value = Number(value) || 0;
       }
@@ -72,3 +73,5 @@ export const calculateSheetMetadata = (sheetName, data) => {
     lastUpdated: new Date().toISOString()
   };
 };
+
+export const numberOfPlayerInEachTeam = 11; // Assuming each team has 11 players

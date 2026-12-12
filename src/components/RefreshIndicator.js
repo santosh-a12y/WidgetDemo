@@ -6,7 +6,7 @@ import { formatTime } from '../utils/formatters';
 const RefreshIndicator = ({ lastUpdated }) => (
   <View style={styles.container}>
     <View style={styles.dot} />
-    <Text style={styles.text}>Live Polling (Every 3s) • Updated: {formatTime(lastUpdated)}</Text>
+    <Text style={styles.text}>Live Polling • Updated: {formatTime(lastUpdated)}</Text>
   </View>
 );
 

@@ -6,6 +6,7 @@ import DashboardTile from '../components/DashboardTile';
 import Loader from '../components/Loader';
 import ErrorView from '../components/ErrorView';
 import { COLORS } from '../utils/constants';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const DashboardScreen = ({ navigation }) => {
   const { data, loading, error, lastUpdated, refetch } = usePolling(fetchFullDashboardData);
@@ -28,11 +29,13 @@ const DashboardScreen = ({ navigation }) => {
   if (loading && !data.length) return <Loader message="Loading Auction Dashboard..." />;
   if (error && !data.length) return <ErrorView error={error} onRetry={refetch} />;
 
+  const insets = useSafeAreaInsets();
+  
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
+    <View style={[styles.container]}>
+      <View style={[styles.header, { paddingTop: insets.top }]}>
         <Text style={styles.title}>Auction 2025</Text>
-        <Text style={styles.subtitle}>Real-time Spreadsheet Sync</Text>
+        <Text style={styles.subtitle}>Real-time Data Sync</Text>
       </View>
       
       <FlatList
@@ -57,7 +60,7 @@ const DashboardScreen = ({ navigation }) => {
           <Text style={styles.liveText}>Live Updates Active</Text>
         </View>
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "android": "react-native run-android",
-    "ios": "react-native run-ios",
+    "ios": "react-native run-ios --no-packager",
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest"
@@ -24,12 +24,13 @@
     "react-native-nitro-image": "^0.14.0",
     "react-native-nitro-modules": "^0.35.6",
     "react-native-permissions": "^5.5.2",
+    "react-native-reanimated": "4.4.1",
     "react-native-safe-area-context": "^5.8.0",
     "react-native-screens": "^4.25.2",
     "react-native-vision-camera": "^5.0.9",
     "react-native-vision-camera-resizer": "^5.0.9",
     "react-native-vision-camera-worklets": "^5.0.9",
-    "react-native-worklets": "^0.8.1"
+    "react-native-worklets": "0.9.2"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

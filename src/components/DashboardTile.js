@@ -40,9 +40,11 @@ const DashboardTile = ({ item, onPress }) => {
         </View>
       )}
 
-      <View style={styles.footer}>
-        <Text style={styles.timeText}>Updated: {formatTime(item.lastUpdated)}</Text>
-      </View>
+      {isTeams && (
+        <View style={styles.footer}>
+          <Text style={styles.timeText}>Updated: {formatTime(item.lastUpdated)}</Text>
+        </View>
+      )}
     </TouchableOpacity>
   );
 };
